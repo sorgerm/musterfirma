@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Kontaktformular from '../components/Kontaktformular.astro';
+---
+
+<BaseLayout
+  title="Startseite"
+  description="Platzhalter-Startseite aus dem Landingpage-Template. Diesen Text pro Projekt durch eine echte, aussagekräftige Beschreibung ersetzen."
+>
+  <section class="mx-auto max-w-5xl px-6 py-24">
+    <!-- Genau EIN h1 pro Seite — das ist eine harte SEO-Regel. -->
+    <h1 class="text-5xl font-bold tracking-tight sm:text-6xl">Hello World</h1>
+
+    <p class="mt-6 max-w-2xl text-lg text-slate-600">
+      Diese Seite kommt aus dem Landingpage-Template. Sie ist fertig gebaut,
+      deployt automatisch und wartet nur noch auf echte Inhalte.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="#kontakt"
+        class="rounded-lg bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-700"
+      >
+        Kontakt aufnehmen
+      </a>
+      <a
+        href="#naechste-schritte"
+        class="rounded-lg border border-slate-300 px-6 py-3 font-medium transition hover:border-slate-900"
+      >
+        Was jetzt zu tun ist
+      </a>
+    </div>
+  </section>
+
+  <section id="naechste-schritte" class="mx-auto max-w-5xl scroll-mt-20 px-6 py-16">
+    <h2 class="text-3xl font-bold tracking-tight">Was jetzt zu tun ist</h2>
+    <p class="mt-3 text-slate-600">
+      Diesen ganzen Abschnitt beim echten Projekt löschen — er ist nur eine
+      Erinnerung an die Stellen, die pro Kunde angepasst werden müssen.
+    </p>
+
+    <ol class="mt-8 grid gap-4">
+      <li class="rounded-lg border border-slate-200 p-5">
+        <strong class="block">1. Domain eintragen</strong>
+        <span class="text-slate-600">
+          In <code>astro.config.mjs</code> und <code>public/robots.txt</code>.
+          Ohne richtige Domain zeigen die kanonischen URLs ins Leere.
+        </span>
+      </li>
+      <li class="rounded-lg border border-slate-200 p-5">
+        <strong class="block">2. Firmenname und Kontaktdaten</strong>
+        <span class="text-slate-600">
+          In <code>src/layouts/BaseLayout.astro</code> — dort stehen auch die
+          strukturierten Daten für Google.
+        </span>
+      </li>
+      <li class="rounded-lg border border-slate-200 p-5">
+        <strong class="block">3. Web3Forms Access Key</strong>
+        <span class="text-slate-600">
+          In die <code>.env</code> eintragen, sonst kommt keine E-Mail an.
+        </span>
+      </li>
+      <li class="rounded-lg border border-slate-200 p-5">
+        <strong class="block">4. Inhalte schreiben</strong>
+        <span class="text-slate-600">
+          Diesen Abschnitt entfernen und durch echte Inhalte ersetzen.
+        </span>
+      </li>
+    </ol>
+  </section>
+
+  <Kontaktformular />
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+/**
+ * Grundgerüst jeder Seite. Kümmert sich um die komplette SEO-Grundausstattung,
+ * damit sie nicht auf jeder Unterseite neu zusammengesucht werden muss.
+ *
+ * Verwendung:
+ *   <BaseLayout title="Leistungen" description="Was wir für Sie tun.">
+ *     ... Seiteninhalt ...
+ *   </BaseLayout>
+ */
+import '../styles/global.css';
+import AgenturLeiste from '../components/AgenturLeiste.astro';
+
+interface Props {
+  /** Seitentitel OHNE Firmennamen — der wird automatisch angehängt. */
+  title: string;
+  /** 120–160 Zeichen. Pro Seite eigenständig, niemals überall derselbe Text. */
+  description: string;
+  /** Vorschaubild fürs Teilen, Pfad ab /public. 1200x630 px. */
+  image?: string;
+  /** Auf true setzen für Seiten, die nicht in Google auftauchen sollen. */
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og-bild.png', noindex = false } = Astro.props;
+
+// ANPASSEN PRO PROJEKT ------------------------------------------------------
+const FIRMENNAME = 'Kundenname';
+const SPRACHE = 'de-AT';
+// ---------------------------------------------------------------------------
+
+const seitentitel = `${title} | ${FIRMENNAME}`;
+
+// Astro.site kommt aus astro.config.mjs. Die kanonische URL verhindert, dass
+// Google dieselbe Seite unter www und ohne www als zwei Seiten wertet.
+const kanonisch = new URL(Astro.url.pathname, Astro.site);
+const ogBild = new URL(image, Astro.site);
+
+// Strukturierte Daten. Bei einem Betrieb mit Adresse und Öffnungszeiten ist
+// "LocalBusiness" richtig, bei einer reinen Firma ohne Laufkundschaft
+// "Organization". Felder, die nicht stimmen, lieber löschen als falsch füllen.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: FIRMENNAME,
+  description,
+  url: Astro.site?.toString(),
+  telephone: '+43 000 0000000',
+  email: 'kontakt@domain-des-kunden.at',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Musterstraße 1',
+    postalCode: '1010',
+    addressLocality: 'Wien',
+    addressCountry: 'AT',
+  },
+};
+---
+
+<!doctype html>
+<html lang={SPRACHE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{seitentitel}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={kanonisch} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Vorschau beim Teilen in WhatsApp, LinkedIn, Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={FIRMENNAME} />
+    <meta property="og:title" content={seitentitel} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonisch} />
+    <meta property="og:image" content={ogBild} />
+    <meta property="og:locale" content="de_AT" />
+
+    <!-- Vorschau bei X/Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seitentitel} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogBild} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body class="min-h-dvh bg-white text-slate-900 antialiased">
+    <a
+      href="#inhalt"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Zum Inhalt springen
+    </a>
+
+    <header class="border-b border-slate-200">
+      <nav
+        class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+        aria-label="Hauptnavigation"
+      >
+        <a href="/" class="text-lg font-bold tracking-tight">{FIRMENNAME}</a>
+        <a
+          href="#kontakt"
+          class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700"
+        >
+          Kontakt
+        </a>
+      </nav>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-slate-200 bg-slate-50">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-8 text-sm text-slate-600 sm:flex-row sm:justify-between"
+      >
+        <p>&copy; {new Date().getFullYear()} {FIRMENNAME}</p>
+        <p>
+          <a href="/impressum/" class="underline hover:text-slate-900">Impressum</a>
+          <span class="mx-2" aria-hidden="true">·</span>
+          <a href="/datenschutz/" class="underline hover:text-slate-900">Datenschutz</a>
+        </p>
+      </div>
+    </footer>
+
+    <AgenturLeiste />
+  </body>
+</html>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * 404-Seite.
+ *
+ * Wird von Caddy für jeden Pfad ausgeliefert, den es nicht gibt (siehe
+ * deploy/caddy-site.caddy.example, Abschnitt handle_errors).
+ *
+ * Bewusst im Design und mit der Marke des KUNDEN — Kopf- und Fußzeile kommen
+ * aus dem BaseLayout, also mit dem Firmennamen des Kunden. Ein Besucher, der
+ * sich vertippt, soll auf der Seite bleiben, nicht das Gefühl bekommen, bei
+ * einem Dienstleister gelandet zu sein.
+ *
+ * noindex ist wichtig: Ohne das Attribut würde Google die Fehlerseite als
+ * eigene Seite in den Index aufnehmen.
+ */
+---
+
+<BaseLayout
+  title="Seite nicht gefunden"
+  description="Die aufgerufene Seite existiert nicht."
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-2xl flex-col items-center px-6 py-24 text-center">
+    <p
+      class="text-[6rem] leading-none font-bold tracking-tight text-slate-200 sm:text-[8rem]"
+      aria-hidden="true"
+    >
+      404
+    </p>
+
+    <h1 class="-mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+      Diese Seite gibt es nicht
+    </h1>
+
+    <p class="mt-4 max-w-md text-slate-600">
+      Der Link ist vermutlich veraltet oder enthält einen Tippfehler. Die Seite
+      wurde möglicherweise verschoben oder entfernt.
+    </p>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a
+        href="/"
+        class="rounded-lg bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-700"
+      >
+        Zur Startseite
+      </a>
+      <a
+        href="/#kontakt"
+        class="rounded-lg border border-slate-300 px-6 py-3 font-medium transition hover:border-slate-900"
+      >
+        Kontakt aufnehmen
+      </a>
+    </div>
+
+    <p class="mt-12 text-sm text-slate-500">
+      Sie suchen etwas Bestimmtes und finden es nicht? Schreiben Sie uns
+      einfach — wir helfen gerne weiter.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * Impressum — in Österreich Pflicht (ECG § 5, UGB § 14, MedienG § 24/25).
+ * Fehlt es oder ist es unvollständig, drohen Verwaltungsstrafen.
+ *
+ * ALLE [PLATZHALTER] pro Projekt mit den echten Daten des KUNDEN befüllen —
+ * hier stehen die Daten des Website-Betreibers, nicht unsere.
+ * Zeilen, die auf den Kunden nicht zutreffen (z.B. Firmenbuch bei einem
+ * Einzelunternehmen ohne Eintragung), ersatzlos löschen statt leer lassen.
+ */
+---
+
+<BaseLayout
+  title="Impressum"
+  description="Impressum und Offenlegung gemäß § 5 ECG, § 14 UGB und § 25 Mediengesetz."
+>
+  <section class="mx-auto max-w-2xl px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight break-words sm:text-4xl">Impressum</h1>
+
+    <div class="mt-10 grid gap-10 text-slate-700">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">
+          Medieninhaber und Diensteanbieter
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          [Firmenwortlaut laut Firmenbuch]<br />
+          [Straße und Hausnummer]<br />
+          [PLZ] [Ort]<br />
+          Österreich
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Kontakt</h2>
+        <p class="mt-3 leading-relaxed">
+          Telefon: <a href="tel:+430000000000" class="underline">[+43 000 0000000]</a><br />
+          E-Mail: <a href="mailto:kontakt@example.at" class="underline">[kontakt@example.at]</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Unternehmensdaten</h2>
+        <dl class="mt-3 grid gap-2 sm:grid-cols-[auto_1fr] sm:gap-x-6">
+          <dt class="font-medium">Rechtsform</dt>
+          <dd>[z.B. Einzelunternehmen / GmbH]</dd>
+
+          <dt class="font-medium">UID-Nummer</dt>
+          <dd>[ATU00000000 — Zeile löschen, falls Kleinunternehmer ohne UID]</dd>
+
+          <dt class="font-medium">Firmenbuchnummer</dt>
+          <dd>[FN 000000a — Zeile löschen, falls nicht eingetragen]</dd>
+
+          <dt class="font-medium">Firmenbuchgericht</dt>
+          <dd>[Landesgericht ...]</dd>
+
+          <dt class="font-medium">Unternehmensgegenstand</dt>
+          <dd>[kurze Beschreibung der Tätigkeit]</dd>
+        </dl>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">
+          Gewerbeaufsicht und Kammerzugehörigkeit
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Gewerbebehörde: [Bezirkshauptmannschaft / Magistrat ...]<br />
+          Kammer: Wirtschaftskammer [Bundesland], Fachgruppe [...]<br />
+          Anwendbare Rechtsvorschrift: Gewerbeordnung{' '}
+          (<a
+            href="https://www.ris.bka.gv.at"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">ris.bka.gv.at</a
+          >)
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">
+          Blattlinie / Offenlegung gemäß § 25 MedienG
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          [Kurze Beschreibung des Zwecks der Website, z.B.: Information über
+          das Leistungsangebot von ...]
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Online-Streitbeilegung</h2>
+        <p class="mt-3 leading-relaxed">
+          Die Europäische Kommission stellt eine Plattform zur
+          Online-Streitbeilegung bereit:{' '}
+          <a
+            href="https://ec.europa.eu/consumers/odr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">ec.europa.eu/consumers/odr</a
+          >. Wir sind weder verpflichtet noch bereit, an einem
+          Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+          teilzunehmen.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Haftung für Inhalte</h2>
+        <p class="mt-3 leading-relaxed">
+          Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für
+          die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann
+          jedoch keine Gewähr übernommen werden. Für Inhalte externer Links
+          ist ausschließlich deren jeweiliger Betreiber verantwortlich.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Umsetzung der Website</h2>
+        <p class="mt-3 leading-relaxed">
+          Gestaltung und technische Umsetzung:{' '}
+          <a
+            href="https://www.addyourservice.at/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">AddYourService</a
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

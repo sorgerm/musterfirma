@@ -1,0 +1,45 @@
+# Caddy-Konfiguration für dieses Projekt.
+#
+# EINMALIG pro Projekt auf dem Server ablegen:
+#   sudo nano /etc/caddy/sites-enabled/<domain>.caddy      (Inhalt hier kopieren)
+#   sudo caddy validate --config /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# VORHER prüfen, dass der DNS-A-Record schon auf die Server-IP zeigt:
+#   dig +short <domain>
+# Sonst schlägt die Zertifikats-Ausstellung fehl, und Let's Encrypt erlaubt
+# nur 5 Fehlversuche pro Stunde.
+#
+# ANPASSEN: <domain> und <repo-name> ersetzen.
+
+<domain>, www.<domain> {
+	import sicherheit
+	import kompression
+	import logging
+
+	root * /var/www/<repo-name>
+	file_server
+
+	# Assets bekommen einen Hash im Dateinamen und dürfen deshalb ewig im
+	# Cache bleiben. HTML absichtlich nicht — sonst sehen Besucher nach einem
+	# Deploy tagelang die alte Version.
+	# Der "file"-Matcher ist wichtig: Ohne ihn bekäme auch eine 404-Antwort
+	# auf ein fehlendes Bild den Ein-Jahres-Cache-Header. Ein später
+	# nachgeliefertes Bild bliebe dann für Bestandsbesucher 12 Monate kaputt.
+	@assets {
+		path *.css *.js *.woff2 *.webp *.avif *.svg *.png *.jpg
+		file
+	}
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	handle_errors {
+		# "import sicherheit" muss hier NOCHMAL stehen. Sobald ein
+		# header-Block ein Löschen enthält (-Server), wertet Caddy ihn
+		# verzögert aus und er greift auf der Fehlerroute nicht mehr —
+		# die 404-Seite käme sonst ganz ohne Sicherheits-Header und würde
+		# zusätzlich "Server: Caddy" verraten. Nachgemessen, nicht vermutet.
+		import sicherheit
+		rewrite * /404.html
+		file_server
+	}
+}

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * Datenschutzerklärung (DSGVO).
+ *
+ * Beschreibt genau das, was unser Setup tatsächlich tut — nicht mehr und
+ * nicht weniger:
+ *   - Hosting auf eigenem Server, Zugriffs-Logs durch Caddy
+ *   - Kontaktformular über Web3Forms als Auftragsverarbeiter
+ *   - KEINE Tracking-Cookies, KEIN Analytics, KEINE externen Schriften
+ *
+ * WICHTIG: Sobald in einem Projekt etwas dazukommt — Google Analytics,
+ * Google Fonts vom CDN, YouTube-Einbettung, Google Maps, ein Cookie-Banner,
+ * ein Newsletter — muss dieser Text ergänzt werden. Sonst stimmt er nicht
+ * mehr, und eine falsche Datenschutzerklärung ist schlechter als keine.
+ */
+---
+
+<BaseLayout
+  title="Datenschutzerklärung"
+  description="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website gemäß DSGVO."
+>
+  <section class="mx-auto max-w-2xl px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight break-words sm:text-4xl">
+      Datenschutzerklärung
+    </h1>
+
+    <p class="mt-6 text-slate-600">
+      Der Schutz Ihrer persönlichen Daten ist uns wichtig. Nachfolgend
+      informieren wir Sie darüber, welche Daten beim Besuch dieser Website
+      verarbeitet werden.
+    </p>
+
+    <div class="mt-10 grid gap-10 text-slate-700">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Verantwortlicher</h2>
+        <p class="mt-3 leading-relaxed">
+          [Firmenwortlaut]<br />
+          [Straße und Hausnummer], [PLZ] [Ort], Österreich<br />
+          E-Mail: <a href="mailto:kontakt@example.at" class="underline">[kontakt@example.at]</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">
+          Hosting und Server-Protokolle
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Diese Website wird auf einem Server in [Serverstandort, z.B.
+          Nürnberg, Deutschland] gehostet. Beim Aufruf jeder Seite werden
+          automatisch technische Zugriffsdaten in einer Protokolldatei
+          gespeichert:
+        </p>
+        <ul class="mt-3 list-disc space-y-1 pl-5">
+          <li>IP-Adresse des aufrufenden Geräts</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>Name und URL der abgerufenen Datei</li>
+          <li>übertragene Datenmenge und Meldung über den Abrufstatus</li>
+          <li>verwendeter Browser und Betriebssystem</li>
+          <li>zuvor besuchte Seite (Referrer)</li>
+        </ul>
+        <p class="mt-3 leading-relaxed">
+          Diese Daten sind technisch erforderlich, um die Website
+          auszuliefern, ihre Stabilität zu gewährleisten und Angriffe
+          abzuwehren. Die Verarbeitung erfolgt auf Grundlage unseres
+          berechtigten Interesses an einem sicheren und funktionsfähigen
+          Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Eine Zusammenführung dieser
+          Daten mit anderen Datenquellen findet nicht statt. Die Protokolle
+          werden nach spätestens [z.B. 14] Tagen automatisch gelöscht.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Kontaktformular</h2>
+        <p class="mt-3 leading-relaxed">
+          Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir die
+          von Ihnen eingegebenen Daten (Name, E-Mail-Adresse und Ihre
+          Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist
+          Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f
+          DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Die Übermittlung erfolgt über den Dienst <strong>Web3Forms</strong>,
+          betrieben von Web3Forms, der als Auftragsverarbeiter für uns tätig
+          wird. Web3Forms nimmt Ihre Formulareingabe entgegen und leitet sie
+          per E-Mail an uns weiter. Dabei wird die Einsendung für einen
+          begrenzten Zeitraum auf den Systemen des Anbieters gespeichert.
+          Näheres in der{' '}
+          <a
+            href="https://web3forms.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">Datenschutzerklärung von Web3Forms</a
+          >.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Ihre Anfrage und die zugehörigen Daten löschen wir, sobald sie zur
+          Bearbeitung nicht mehr erforderlich sind, spätestens nach Ablauf
+          allfälliger gesetzlicher Aufbewahrungsfristen.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">
+          Keine Cookies, kein Tracking
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Diese Website setzt <strong>keine Cookies</strong> und verwendet{' '}
+          <strong>keine Analyse- oder Tracking-Dienste</strong>. Es findet
+          keine Profilbildung und keine automatisierte Entscheidungsfindung
+          statt. Schriftarten werden vom eigenen Server bzw. aus den
+          Systemschriften des Geräts geladen — es besteht keine Verbindung zu
+          externen Schriftanbietern.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Ihre Rechte</h2>
+        <p class="mt-3 leading-relaxed">
+          Ihnen stehen gegenüber uns folgende Rechte hinsichtlich Ihrer
+          personenbezogenen Daten zu: Auskunft (Art. 15 DSGVO), Berichtigung
+          (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
+          (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen
+          die Verarbeitung (Art. 21).
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Wenden Sie sich dafür formlos an die oben genannte Adresse. Wenn Sie
+          der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen das
+          Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde
+          beschweren. In Österreich ist das die{' '}
+          <a
+            href="https://www.dsb.gv.at"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline">Österreichische Datenschutzbehörde</a
+          >.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Stand</h2>
+        <p class="mt-3 leading-relaxed">
+          Diese Datenschutzerklärung hat den Stand [Monat Jahr]. Bei
+          Änderungen an der Website oder den eingesetzten Diensten wird sie
+          angepasst.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

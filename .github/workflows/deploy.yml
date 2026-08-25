@@ -1,0 +1,87 @@
+# Automatisches Deployment der Landingpage.
+#
+# Ablauf: Push auf main -> Astro-Build auf dem GitHub-Runner -> fertiges HTML
+# per rsync nach /var/www/<repo-name>/ -> Caddy liefert es direkt aus.
+#
+# Es läuft KEIN Container und KEIN Node-Prozess auf dem Server. Eine statische
+# Seite braucht beides nicht, und was nicht läuft, kann auch nicht abstürzen.
+#
+# Diese Datei ist in allen Landingpage-Projekten identisch und muss im
+# Normalfall nicht angepasst werden.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # erlaubt manuelles Auslösen im Actions-Tab
+
+# Verhindert, dass zwei Deploys desselben Projekts gleichzeitig laufen.
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      # Der Build läuft VOR dem Server-Zugriff. Schlägt er fehl, wird der
+      # Server gar nicht erst angefasst und die alte Version bleibt online.
+      - name: Bauen
+        run: npm run build
+        env:
+          PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+          PUBLIC_HCAPTCHA_SITEKEY: ${{ secrets.HCAPTCHA_SITEKEY }}
+
+      # Sicherheitsnetz: Wenn der Access Key fehlt, wäre das Formular still
+      # kaputt — die Seite sähe gut aus, aber keine Anfrage käme an.
+      - name: Kontaktformular prüfen
+        run: |
+          if ! grep -rq 'api.web3forms.com/submit' dist/; then
+            echo "::error::Im Build fehlt das Web3Forms-Formular."
+            exit 1
+          fi
+          # Achtung: Astro rendert ein leeres value="" als blosses value.
+          # Deshalb wird auf das Vorhandensein von value=" geprueft, nicht
+          # auf value="" - sonst laeuft die Pruefung ins Leere.
+          if ! grep -rq 'name="access_key" value="' dist/; then
+            echo "::error::Der Web3Forms Access Key ist leer. Organization Secret WEB3FORMS_ACCESS_KEY setzen oder im Repo ueberschreiben."
+            exit 1
+          fi
+
+      - name: SSH-Zugang einrichten
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Auf den Server hochladen
+        run: |
+          set -euo pipefail
+          REPO_NAME="${{ github.event.repository.name }}"
+          ZIEL="/var/www/$REPO_NAME"
+
+          ssh -i ~/.ssh/deploy_key "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "mkdir -p '$ZIEL'"
+
+          # --delete räumt Dateien weg, die es im neuen Build nicht mehr gibt.
+          # Ohne das würden gelöschte Seiten unbemerkt online bleiben.
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            dist/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$ZIEL/"
+
+      - name: Aufräumen
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

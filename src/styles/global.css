@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Systemschriften statt Web-Fonts: null Ladezeit, kein Layout-Shift.
+   Wird ein Web-Font gebraucht, hier einbinden und immer mit
+   font-display: swap, sonst leidet der Core-Web-Vitals-Wert. */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+/* Sanftes Scrollen zu Anker-Links, aber nicht für Menschen, die
+   Bewegung in der Systemeinstellung reduziert haben. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

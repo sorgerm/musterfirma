@@ -1,0 +1,38 @@
+---
+/**
+ * Agentur-Leiste — steht auf JEDER Seite ganz unten, unterhalb des
+ * Kunden-Footers.
+ *
+ * Schwarze Leiste über die volle Breite, in der Mitte unser Logo, klickbar
+ * zu addyourservice.at.
+ *
+ * Diese Komponente ist bewusst fester Bestandteil des Layouts und wird pro
+ * Projekt NICHT angepasst oder entfernt.
+ *
+ * Logo austauschen: public/agentur-logo.png überschreiben — sonst nichts.
+ * Seitenverhältnis des aktuellen Logos: 681×321 (≈ 2,12:1). Bei einem neuen
+ * Logo mit anderem Seitenverhältnis width/height unten anpassen, sonst
+ * verzerrt die feste Höhe aus den Tailwind-Klassen das Bild.
+ */
+const AGENTUR_URL = 'https://www.addyourservice.at/';
+---
+
+<div class="w-full bg-black">
+  <a
+    href={AGENTUR_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mx-auto flex w-full max-w-5xl items-center justify-center px-6 py-3 transition-opacity hover:opacity-70 focus-visible:opacity-70"
+    aria-label="Erstellt von AddYourService — Website in neuem Tab öffnen"
+  >
+    <img
+      src="/agentur-logo.png"
+      alt="AddYourService"
+      width="128"
+      height="60"
+      loading="lazy"
+      decoding="async"
+      class="h-5 w-auto sm:h-6"
+    />
+  </a>
+</div>

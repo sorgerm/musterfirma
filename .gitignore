@@ -1,0 +1,16 @@
+# Abhängigkeiten und Build-Ergebnis
+node_modules/
+dist/
+.astro/
+
+# Secrets — niemals einchecken
+.env
+.env.*
+!.env.example
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

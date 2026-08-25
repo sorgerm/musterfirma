@@ -1,0 +1,5 @@
+# ANPASSEN PRO PROJEKT: Domain in der Sitemap-Zeile eintragen.
+User-agent: *
+Allow: /
+
+Sitemap: https://DOMAIN-DES-KUNDEN.at/sitemap-index.xml

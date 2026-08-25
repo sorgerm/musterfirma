@@ -1,0 +1,202 @@
+---
+/**
+ * Kontaktformular mit Web3Forms-Anbindung.
+ *
+ * Warum kein eigener Mail-Handler: Web3Forms nimmt die Einsendung entgegen und
+ * schickt die E-Mail. Dadurch brauchen wir keinen Server-Endpunkt, keinen
+ * SMTP-Zugang und kein SPF/DKIM/DMARC-Setup auf unserer Seite.
+ *
+ * Der Access Key darf öffentlich im Quelltext stehen — er ist ein Alias für
+ * die Ziel-E-Mail-Adresse, kein geheimer Schlüssel.
+ *
+ * Das Formular funktioniert auch OHNE JavaScript: dann greift der normale
+ * HTML-POST und Web3Forms zeigt eine eigene Danke-Seite. Mit JavaScript
+ * bleibt der Besucher auf der Seite und bekommt die Rückmeldung direkt.
+ */
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const hcaptchaSitekey = import.meta.env.PUBLIC_HCAPTCHA_SITEKEY ?? '';
+
+// --- Branding der Benachrichtigungs-E-Mail ---------------------------------
+// Die Anfrage geht direkt an den Kunden. Damit erkennbar bleibt, über wen die
+// Seite läuft, ist die E-Mail auf uns gebrandet.
+//
+// Diese drei Felder funktionieren unabhängig vom Web3Forms-Tarif:
+//   from_name  -> Absendername im Postfach des Kunden
+//   subject    -> Betreffzeile
+//   Ein eigenes Feld erscheint als zusätzliche Zeile im E-Mail-Text.
+//
+// Ein Logo IM E-Mail-Text braucht ein eigenes Mail-Template und damit
+// vermutlich einen kostenpflichtigen Tarif — im Dashboard prüfen.
+const ABSENDERNAME = 'AddYourService';
+const AGENTUR_HINWEIS = 'AddYourService · www.addyourservice.at';
+
+// ANPASSEN PRO PROJEKT: Firmenname des Kunden in der Betreffzeile.
+const betreff = 'Neue Anfrage über Ihre Website';
+---
+
+<section id="kontakt" class="mx-auto max-w-2xl scroll-mt-20 px-6 py-16">
+  <h2 class="text-3xl font-bold tracking-tight">Kontakt</h2>
+  <p class="mt-3 text-slate-600">
+    Schreiben Sie uns — wir melden uns in der Regel innerhalb eines Werktages.
+  </p>
+
+  {
+    accessKey === '' && (
+      <p class="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <strong>Hinweis für die Entwicklung:</strong> Es ist kein Web3Forms
+        Access Key gesetzt. Trage <code>PUBLIC_WEB3FORMS_ACCESS_KEY</code> in
+        die <code>.env</code> ein, sonst kommt keine E-Mail an.
+      </p>
+    )
+  }
+
+  <form
+    id="kontaktformular"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    class="mt-8 grid gap-5"
+  >
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value={betreff} />
+    <input type="hidden" name="from_name" value={ABSENDERNAME} />
+    <!--
+      Erscheint als eigene Zeile im E-Mail-Text. Anders als ein Logo
+      funktioniert das in jedem Web3Forms-Tarif.
+    -->
+    <input type="hidden" name="Website betreut von" value={AGENTUR_HINWEIS} />
+
+    <!--
+      Honeypot: für Menschen unsichtbar, aber im HTML vorhanden. Bots füllen
+      gern jedes Feld aus — ist dieses gefüllt, verwirft Web3Forms die
+      Einsendung. Bewusst KEIN type="hidden", das erkennen Bots sofort.
+    -->
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      style="display:none"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <div class="grid gap-2">
+      <label for="name" class="text-sm font-medium">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="rounded-lg border border-slate-300 px-4 py-2.5 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+      />
+    </div>
+
+    <!--
+      Das Feld MUSS "email" heißen: Web3Forms setzt diese Adresse als
+      Antwort-Adresse der Benachrichtigung. Der Kunde kann dadurch direkt
+      auf die E-Mail antworten und landet beim Interessenten.
+    -->
+    <div class="grid gap-2">
+      <label for="email" class="text-sm font-medium">E-Mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="rounded-lg border border-slate-300 px-4 py-2.5 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+      />
+    </div>
+
+    <div class="grid gap-2">
+      <label for="nachricht" class="text-sm font-medium">Nachricht</label>
+      <textarea
+        id="nachricht"
+        name="nachricht"
+        rows="5"
+        required
+        minlength="10"
+        class="rounded-lg border border-slate-300 px-4 py-2.5 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+      ></textarea>
+    </div>
+
+    {
+      hcaptchaSitekey !== '' && (
+        <div class="h-captcha" data-captcha="true" data-sitekey={hcaptchaSitekey} />
+      )
+    }
+
+    <button
+      type="submit"
+      class="justify-self-start rounded-lg bg-slate-900 px-6 py-3 font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      Nachricht senden
+    </button>
+
+    <p
+      id="formular-rueckmeldung"
+      role="status"
+      aria-live="polite"
+      class="hidden rounded-lg p-4 text-sm"
+    >
+    </p>
+  </form>
+</section>
+
+{hcaptchaSitekey !== '' && <script is:inline async defer src="https://js.hcaptcha.com/1/api.js" />}
+
+<script>
+  const formular = document.getElementById('kontaktformular') as HTMLFormElement | null;
+  const rueckmeldung = document.getElementById('formular-rueckmeldung');
+
+  if (formular && rueckmeldung) {
+    const button = formular.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const beschriftung = button.textContent ?? 'Nachricht senden';
+
+    const zeigen = (text: string, erfolg: boolean) => {
+      rueckmeldung.textContent = text;
+      rueckmeldung.className = erfolg
+        ? 'rounded-lg bg-green-50 p-4 text-sm text-green-900 border border-green-300'
+        : 'rounded-lg bg-red-50 p-4 text-sm text-red-900 border border-red-300';
+    };
+
+    formular.addEventListener('submit', async (ereignis) => {
+      ereignis.preventDefault();
+
+      // Doppelklick auf "Senden" darf die Nachricht nicht zweimal abschicken.
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Wird gesendet …';
+
+      try {
+        const antwort = await fetch(formular.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(formular),
+        });
+        const ergebnis = await antwort.json();
+
+        if (antwort.ok && ergebnis.success) {
+          zeigen('Danke! Ihre Nachricht ist angekommen, wir melden uns.', true);
+          formular.reset();
+        } else {
+          // Web3Forms liefert im Fehlerfall eine verwertbare Meldung mit.
+          zeigen(
+            ergebnis.message ??
+              'Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.',
+            false,
+          );
+        }
+      } catch {
+        zeigen(
+          'Die Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Internetverbindung.',
+          false,
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = beschriftung;
+      }
+    });
+  }
+</script>
